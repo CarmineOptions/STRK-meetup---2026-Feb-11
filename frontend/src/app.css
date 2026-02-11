@@ -1,0 +1,125 @@
+:root {
+  --bg: #fff9e8;
+  --ink: #151515;
+  --paper: #fff;
+  --lime: #c9ff66;
+  --orange: #ff8f3d;
+  --cyan: #54dbff;
+  --pink: #ff8ada;
+  --yellow: #ffe34f;
+  --shadow: 6px 6px 0 #151515;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 10%, #fff, var(--bg));
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.stack { display: grid; gap: 14px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.subtitle { font-size: 14px; opacity: 0.8; }
+
+.tabs button,
+button {
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--yellow);
+  padding: 8px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tabs button.active { background: var(--lime); }
+button.secondary { background: var(--cyan); }
+button.warn { background: var(--orange); }
+button.ghost { background: var(--paper); }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+input, textarea, select {
+  width: 100%;
+  border: 3px solid var(--ink);
+  padding: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+textarea { min-height: 80px; resize: vertical; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+.span-12 { grid-column: span 12; }
+.span-6 { grid-column: span 6; }
+.span-4 { grid-column: span 4; }
+
+.badge {
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--pink);
+  padding: 4px 8px;
+  font-weight: 800;
+  display: inline-block;
+}
+
+.badge.role-admin { background: var(--orange); }
+.badge.role-guesser { background: var(--lime); }
+.badge.role-answerer { background: var(--cyan); }
+.badge.role-viewer { background: #e5e5e5; }
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+.small { font-size: 12px; }
+
+.panel-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 6px 10px;
+}
+
+.message {
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px;
+  font-weight: 700;
+  background: #fff;
+}
+
+.message.ok { background: #d8ffd2; }
+.message.err { background: #ffd4d4; }
+
+@media (max-width: 860px) {
+  .span-6, .span-4 { grid-column: span 12; }
+  .kv { grid-template-columns: 1fr; }
+}
